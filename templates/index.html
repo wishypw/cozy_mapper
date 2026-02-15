@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cozy Mapper</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='img/favicon_globe.svg') }}">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <img src="{{ url_for('static', filename='img/favicon_globe.svg') }}" alt="Cozy Globe" class="app-icon">
+                Cozy Mapper
+            </div>
+            <nav>
+                <span>Hello, {{ current_user.username }}!</span>
+                <a href="{{ url_for('logout') }}">Logout</a>
+            </nav>
+        </header>
+
+        <main>
+            <div id="map"></div>
+
+            <div class="title-overlay">
+                <div class="panel cozy-title">
+                    Welcome to {{ current_user.username }}'s map
+                </div>
+            </div>
+
+            <div class="map-controls">
+                <div class="panel">
+                    <h3>Color Palette</h3>
+                    <div class="palette" id="palette">
+                        <div class="color-swatch active" style="background-color: #ffb7b2;" data-color="#ffb7b2"></div>
+                        <div class="color-swatch" style="background-color: #ffdac1;" data-color="#ffdac1"></div>
+                        <div class="color-swatch" style="background-color: #fff9aa;" data-color="#fff9aa"></div>
+                        <div class="color-swatch" style="background-color: #b5ead7;" data-color="#b5ead7"></div>
+                        <div class="color-swatch" style="background-color: #c7ceea;" data-color="#c7ceea"></div>
+                        <div class="color-swatch" style="background-color: #e2f0cb;" data-color="#e2f0cb"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats-overlay">
+                <div class="stat-card">
+                    <div class="stat-item">
+                        <span class="stat-value" id="count-countries">0</span>
+                        <span class="stat-label">Countries</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value" id="count-percentage">0%</span>
+                        <span class="stat-label">of World</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value" id="count-continents">0</span>
+                        <span class="stat-label">Continents</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Hand-drawn SVG Filter -->
+    <svg width="0" height="0">
+        <filter id="rough-filter">
+            <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" result="noise" />
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="2" />
+        </filter>
+    </svg>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="{{ url_for('static', filename='js/map.js') }}"></script>
+</body>
+
+</html>

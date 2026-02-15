@@ -1,0 +1,13 @@
+<svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+    <!-- Blue Ocean Background -->
+    <path d="M32 4 C47.5 4 60 16.5 60 32 C60 47.5 47.5 60 32 60 C16.5 60 4 47.5 4 32 C4 16.5 16.5 4 32 4" fill="#e0f2fe" stroke="#333" stroke-width="3" />
+    
+    <!-- Wobbly Pastel Green Continents -->
+    <path d="M15 25 C18 20 25 15 35 15 C45 15 50 25 45 35 C40 45 30 50 20 45 C15 42 12 30 15 25" fill="#b5ead7" stroke="#333" stroke-width="2" />
+    <path d="M40 40 C45 38 52 42 50 50 C48 55 40 58 35 55 C30 53 35 42 40 40" fill="#b5ead7" stroke="#333" stroke-width="2" />
+    <path d="M20 50 C25 52 28 58 24 60 C20 62 15 60 15 55 C15 50 18 48 20 50" fill="#b5ead7" stroke="#333" stroke-width="2" />
+
+    <!-- Hand-drawn details -->
+    <path d="M32 4 Q35 15 32 32 Q29 50 32 60" fill="none" stroke="#333" stroke-width="1.5" stroke-dasharray="2 2" opacity="0.3" />
+    <path d="M4 32 Q20 35 32 32 Q50 29 60 32" fill="none" stroke="#333" stroke-width="1.5" stroke-dasharray="2 2" opacity="0.3" />
+</svg>

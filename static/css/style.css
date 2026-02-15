@@ -1,0 +1,426 @@
+:root {
+    --bg-color: #faf9f6;
+    --text-color: #4a4a4a;
+    --primary-color: #b5ead7;
+    /* Pastel Green */
+    --secondary-color: #ffb7b2;
+    /* Pastel Pink */
+    --accent-color: #ffdac1;
+    /* Pastel Orange */
+    --border-color: #333333;
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    --font-family: 'Outfit', sans-serif;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-family);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    position: relative;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* CSS Paper Texture Fallback */
+    background:
+        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.8), rgba(245, 245, 220, 0.1)),
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    opacity: 0.1;
+    pointer-events: none;
+    z-index: 9999;
+    filter: contrast(120%) brightness(110%);
+}
+
+/* Authentication Pages */
+.auth-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #fdfcfb 0%, #e2d1c3 100%);
+}
+
+.auth-container {
+    background: white;
+    padding: 3rem;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+    border: 3px solid var(--border-color);
+    /* Hand-drawn look */
+    position: relative;
+}
+
+.auth-container::after {
+    content: '';
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    right: -5px;
+    bottom: -5px;
+    border: 2px solid var(--border-color);
+    border-radius: 20px;
+    z-index: -1;
+}
+
+h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.subtitle {
+    color: #888;
+    margin-bottom: 2rem;
+    font-weight: 300;
+}
+
+.form-group {
+    text-align: left;
+    margin-bottom: 1.5rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+input {
+    width: 100%;
+    padding: 0.8rem;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    font-size: 1rem;
+    box-sizing: border-box;
+    transition: border-color 0.3s;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+.btn-primary {
+    width: 100%;
+    padding: 1rem;
+    background-color: var(--primary-color);
+    border: 3px solid var(--border-color);
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s;
+    margin-top: 1rem;
+}
+
+.btn-primary:hover {
+    background-color: #a3d9c5;
+    transform: translateY(-2px) rotate(-1deg);
+    animation: soft-pulse 2s infinite ease-in-out;
+}
+
+@keyframes soft-pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(181, 234, 215, 0.4);
+    }
+
+    70% {
+        box-shadow: 0 0 0 10px rgba(181, 234, 215, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(181, 234, 215, 0);
+    }
+}
+
+.auth-footer {
+    margin-top: 1.5rem;
+    font-size: 0.9rem;
+}
+
+.auth-footer a {
+    color: var(--secondary-color);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.flash {
+    background-color: #ffe5e5;
+    color: #d8000c;
+    padding: 0.8rem;
+    border-radius: 10px;
+    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
+}
+
+/* Main App Layout */
+.app-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+header {
+    padding: 1rem 2rem;
+    background: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid var(--border-color);
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.app-icon {
+    width: 32px;
+    height: 32px;
+}
+
+.auth-icon {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 1rem;
+}
+
+nav a {
+    margin-left: 1.5rem;
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 500;
+}
+
+main {
+    flex-grow: 1;
+    position: relative;
+    overflow: hidden;
+    background-color: #fff;
+}
+
+#map {
+    width: 100%;
+    height: 100%;
+    background-color: #e0f2fe;
+    /* Pastel Ocean Blue */
+}
+
+/* Tooltip Customization */
+/* Popup Customization (Sticky Tooltips) */
+.leaflet-popup-content-wrapper {
+    background-color: white;
+    border: 3px solid var(--border-color);
+    border-radius: 15px;
+    padding: 10px;
+    font-family: var(--font-family);
+    box-shadow: 6px 6px 0px rgba(0, 0, 0, 0.1);
+}
+
+.leaflet-popup-tip {
+    background-color: white;
+    border: 3px solid var(--border-color);
+}
+
+.popup-content {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 160px;
+}
+
+.popup-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-right: 20px;
+    /* Space for close button */
+}
+
+.popup-title {
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.flag-img {
+    width: 24px;
+    height: auto;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    box-shadow: 2px 2px 0px rgba(0, 0, 0, 0.1);
+    display: block;
+}
+
+.popup-palette {
+    display: flex;
+    gap: 6px;
+    margin: 8px 0;
+}
+
+.popup-swatch {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid var(--border-color);
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.popup-swatch:hover {
+    transform: scale(1.2);
+}
+
+.leaflet-tooltip-pane .cozy-tooltip::before {
+    display: none;
+    /* Hide default arrow */
+}
+
+.wiki-link {
+    display: block;
+    margin-top: 4px;
+    color: var(--secondary-color);
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+/* Main App Title Overlay */
+.title-overlay {
+    position: absolute;
+    top: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+}
+
+.cozy-title {
+    font-size: 1.2rem;
+    font-weight: 500;
+    padding: 0.8rem 2rem;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 50px;
+    /* More rounded for cozy feel */
+    /*transform: rotate(-1deg);*/
+    white-space: nowrap;
+}
+
+.cozy-title:hover {
+    transform: translateX(-50%) rotate(0deg) scale(1.02);
+    /* Adjust for parent transform */
+    transform: rotate(0deg) scale(1.02);
+}
+
+/* Map Overlays */
+.map-controls {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.panel {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 15px;
+    border: 3px solid var(--border-color);
+    box-shadow: 5px 5px 0px var(--border-color);
+    /* Sketchy shadow */
+    transition: transform 0.2s;
+}
+
+.panel:hover {
+    transform: translate(-2px, -2px);
+}
+
+.panel h3 {
+    margin-top: 0;
+}
+
+
+.palette {
+    display: flex;
+    gap: 10px;
+}
+
+.color-swatch {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 2px solid var(--border-color);
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.color-swatch:hover,
+.color-swatch.active {
+    transform: scale(1.2);
+}
+
+/* Hand-drawn filter */
+svg {
+    filter: url(#rough-filter);
+}
+
+/* Stats Modal/View */
+.stats-overlay {
+    position: absolute;
+    bottom: 2rem;
+    left: 2rem;
+    z-index: 1000;
+}
+
+.stat-card {
+    background: white;
+    padding: 1rem 1.5rem;
+    border-radius: 15px;
+    border: 3px solid var(--border-color);
+    display: flex;
+    gap: 20px;
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-value {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: var(--secondary-color);
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Leaflet Customization */
+.leaflet-left .leaflet-control {
+    margin-top: 30px;
+    margin-left: 30px;
+}
+
+.leaflet-container a.leaflet-popup-close-button {
+    margin-top: 5px;
+    margin-right: 5px;
+}

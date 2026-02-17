@@ -20,6 +20,7 @@
             </div>
             <nav>
                 <span>Hello, {{ current_user.username }}!</span>
+                <a href="#" id="btn-social">Social</a>
                 <a href="{{ url_for('logout') }}">Logout</a>
             </nav>
         </header>
@@ -30,6 +31,38 @@
             <div class="title-overlay">
                 <div class="panel cozy-title">
                     Welcome to {{ current_user.username }}'s map
+                </div>
+            </div>
+
+            <!-- Social Overlay -->
+            <div class="social-overlay" id="social-overlay" style="display: none;">
+                <div class="panel social-panel">
+                    <div class="social-header">
+                        <h2>Community Hub</h2>
+                        <button class="close-btn" id="social-close">&times;</button>
+                    </div>
+
+                    <div class="social-tabs">
+                        <button class="tab-btn active" data-tab="tab-search">Search</button>
+                        <button class="tab-btn" data-tab="tab-friends">Friends</button>
+                        <button class="tab-btn" data-tab="tab-leaderboard">Leaderboard</button>
+                    </div>
+
+                    <div class="tab-content active" id="tab-search">
+                        <div class="search-box">
+                            <input type="text" id="user-search-input" placeholder="Find travelers...">
+                            <button id="btn-search-users">Search</button>
+                        </div>
+                        <div id="search-results" class="user-list"></div>
+                    </div>
+
+                    <div class="tab-content" id="tab-friends">
+                        <div id="friends-list" class="user-list"></div>
+                    </div>
+
+                    <div class="tab-content" id="tab-leaderboard">
+                        <div id="leaderboard-list" class="user-list"></div>
+                    </div>
                 </div>
             </div>
 
@@ -76,6 +109,7 @@
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="{{ url_for('static', filename='js/map.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/social.js') }}"></script>
 </body>
 
 </html>

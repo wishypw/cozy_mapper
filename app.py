@@ -22,6 +22,16 @@ class User(UserMixin, db.Model):
     password = db.Column(db.String(120), nullable=False)
     visits = db.relationship('Visit', backref='user', lazy=True)
 
+class Friendship(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)
+    friend_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)
+    status = db.Column(db.String(20), default='pending') # pending, accepted
+    
+    # We define relationships specifically for searching/listing
+    requester = db.relationship('User', foreign_keys=[user_id])
+    receiver = db.relationship('User', foreign_keys=[friend_id])
+
 class Visit(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     user_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)
@@ -131,6 +141,100 @@ def get_stats():
         'total_countries': len(visits),
         'visited_ids': [v.country_id for v in visits]
     })
+
+# Social APIs
+@app.route('/api/social/search', methods=['POST'])
+@login_required
+def search_users():
+    query = request.json.get('query', '')
+    if not query:
+        return jsonify([])
+    users = User.query.filter(User.username.ilike(f'%{query}%'), User.id != current_user.id).limit(10).all()
+    
+    # Check relationship status for each returned user
+    results = []
+    for u in users:
+        friendship = Friendship.query.filter(
+            ((Friendship.user_id == current_user.id) & (Friendship.friend_id == u.id)) |
+            ((Friendship.user_id == u.id) & (Friendship.friend_id == current_user.id))
+        ).first()
+        
+        status = 'none'
+        if friendship:
+            if friendship.status == 'accepted':
+                status = 'friend'
+            elif friendship.user_id == current_user.id:
+                status = 'request_sent'
+            else:
+                status = 'request_received'
+                
+        results.append({'id': u.id, 'username': u.username, 'status': status})
+    return jsonify(results)
+
+@app.route('/api/social/request', methods=['POST'])
+@login_required
+def friend_request():
+    friend_id = request.json.get('friend_id')
+    if not friend_id:
+        return jsonify({'error': 'no user id'}), 400
+    
+    # Check if exists
+    existing = Friendship.query.filter(
+        ((Friendship.user_id == current_user.id) & (Friendship.friend_id == friend_id)) |
+        ((Friendship.user_id == friend_id) & (Friendship.friend_id == current_user.id))
+    ).first()
+    
+    if existing:
+        return jsonify({'status': 'already_exists'})
+        
+    new_request = Friendship(user_id=current_user.id, friend_id=friend_id, status='pending')
+    db.session.add(new_request)
+    db.session.commit()
+    return jsonify({'status': 'sent'})
+
+@app.route('/api/social/accept', methods=['POST'])
+@login_required
+def accept_request():
+    friend_id = request.json.get('friend_id')
+    friendship = Friendship.query.filter_by(user_id=friend_id, friend_id=current_user.id, status='pending').first()
+    if friendship:
+        friendship.status = 'accepted'
+        db.session.commit()
+        return jsonify({'status': 'accepted'})
+    return jsonify({'error': 'no request found'}), 404
+
+@app.route('/api/social/leaderboard', methods=['GET'])
+@login_required
+def get_leaderboard():
+    # Rank all users by country count
+    users = User.query.all()
+    rankings = []
+    for u in users:
+        count = Visit.query.filter_by(user_id=u.id).count()
+        rankings.append({'username': u.username, 'count': count})
+    
+    # Sort and take top 10
+    rankings.sort(key=lambda x: x['count'], reverse=True)
+    return jsonify(rankings[:10])
+
+@app.route('/api/social/friends', methods=['GET'])
+@login_required
+def get_friends():
+    friendships = Friendship.query.filter(
+        (Friendship.status == 'accepted') & 
+        ((Friendship.user_id == current_user.id) | (Friendship.friend_id == current_user.id))
+    ).all()
+    
+    friends_list = []
+    for f in friendships:
+        friend_user = f.receiver if f.user_id == current_user.id else f.requester
+        count = Visit.query.filter_by(user_id=friend_user.id).count()
+        friends_list.append({
+            'id': friend_user.id,
+            'username': friend_user.username,
+            'count': count
+        })
+    return jsonify(friends_list)
 
 with app.app_context():
     db.create_all()
